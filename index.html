@@ -6,26 +6,41 @@
   <style>
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f5f5f5;
+      background: #fffdf1; /* same as logo background */
       margin: 0;
       padding: 20px;
     }
 
+    /* HEADER (LETTERHEAD) WITH LOGO + TEXT */
     .letterhead {
       border-bottom: 2px solid #333;
       padding-bottom: 10px;
       margin-bottom: 20px;
-      text-align: center;
       font-size: 0.95rem;
       line-height: 1.4;
       font-weight: 600;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
     }
 
-    /* Replace this letterhead block with your official PyleaMUN header if you have one */
-    .letterhead span {
+    .letterhead-logo img {
+      height: 90px;
+      width: auto;
       display: block;
     }
 
+    .letterhead-text {
+      text-align: left;
+    }
+
+    .letterhead-text span {
+      display: block;
+    }
+
+    /* Title block */
     .header {
       text-align: center;
       margin-bottom: 20px;
@@ -57,7 +72,35 @@
       margin-right: 15px;
     }
 
-    /* NEW: print button container + button */
+    /* inline inputs for date, session, signature */
+    .inline-input {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 2px 4px;
+      border: 0;
+      border-bottom: 1px solid #000;
+      background: transparent;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .inline-input::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+    }
+
+    .inline-date {
+      width: 160px;
+    }
+
+    .inline-session {
+      width: 220px;
+    }
+
+    .inline-signature {
+      width: 260px;
+    }
+
+    /* Print button */
     .print-controls {
       max-width: 1000px;
       margin: 0 auto 10px;
@@ -119,9 +162,9 @@
 
     @media print {
       body {
-        background: #ffffff;
+        background: #fffdf1; /* keep same cream tone in PDF/print */
         padding: 0;
-        color: #000000; /* ensure body text is black when printing */
+        color: #000000;
       }
 
       .letterhead,
@@ -135,15 +178,18 @@
         box-shadow: none;
       }
 
-      /* ensure table text is black in the PDF */
       table.rollcall-table th,
       table.rollcall-table td {
         color: #000000;
       }
 
-      /* hide the print button in the PDF/print */
       .print-controls {
         display: none;
+      }
+
+      .inline-input {
+        border-bottom: 1px solid #000;
+        color: #000;
       }
     }
   </style>
@@ -151,14 +197,24 @@
 <body>
 
   <div class="letterhead">
-    <!-- Replace with your official PyleaMUN letterhead block -->
-    <span>PyleaMUN – Historical Crisis Committee</span>
+    <div class="letterhead-logo">
+      <img src="pyleaMUNfinallogo.png" alt="PyleaMUN Logo">
+    </div>
+    <div class="letterhead-text">
+      <span>PyleaMUN – 1st Junior High School of Pylea</span>
+      <span>Historical Crisis Committee</span>
+    </div>
   </div>
 
   <div class="header">
     <h1>Historical Crisis Committee</h1>
     <h2>Roll Call Sheet</h2>
-    <p>Date: ____________________ &nbsp;&nbsp; Session: ____________________</p>
+    <p>
+      Date:
+      <input type="date" class="inline-input inline-date">
+      &nbsp;&nbsp; Session:
+      <input type="text" class="inline-input inline-session" placeholder="e.g., Session 1">
+    </p>
   </div>
 
   <div class="meta">
@@ -166,7 +222,6 @@
     <label>Chairs: Nikolaos Pavlidis-Charalampidis, Sofia Sougari</label>
   </div>
 
-  <!-- NEW: Print to PDF button -->
   <div class="print-controls">
     <button class="print-btn" onclick="window.print()">
       Print / Save as PDF
@@ -377,7 +432,8 @@
   </table>
 
   <div class="footer-note">
-    Chair’s signature: ______________________________
+    Chair’s signature:
+    <input type="text" class="inline-input inline-signature">
   </div>
 
 </body>
